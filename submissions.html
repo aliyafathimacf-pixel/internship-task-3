@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submissions - My Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h2>MyWebsite</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="submissions.html">Submissions</a>
+        </div>
+    </nav>
+
+    <section class="submissions-section">
+
+        <h1>All Submissions</h1>
+
+        <p class="subtitle">
+            View all messages submitted through our contact form.
+        </p>
+
+        <div id="submissionList"></div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 MyWebsite. All rights reserved.</p>
+    </footer>
+
+    <script>
+
+        // Retrieve saved submissions
+        let submissions = JSON.parse(
+            localStorage.getItem("contacts")
+        ) || [];
+
+        let list = document.getElementById("submissionList");
+
+        // Check if submissions are available
+        if (submissions.length === 0) {
+
+            let message = document.createElement("div");
+
+            message.className = "no-submissions";
+
+            message.textContent = "No submissions available yet.";
+
+            list.appendChild(message);
+
+        } else {
+
+            // Display each submission
+            submissions.forEach(function(submission, index) {
+
+                let card = document.createElement("div");
+
+                card.className = "submission-card";
+
+                let heading = document.createElement("h3");
+
+                heading.textContent = "Submission " + (index + 1);
+
+                let name = document.createElement("p");
+
+                name.textContent = "Name: " + submission.name;
+
+                let email = document.createElement("p");
+
+                email.textContent = "Email: " + submission.email;
+
+                let message = document.createElement("p");
+
+                message.textContent = "Message: " + submission.message;
+
+                card.appendChild(heading);
+                card.appendChild(name);
+                card.appendChild(email);
+                card.appendChild(message);
+
+                list.appendChild(card);
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
